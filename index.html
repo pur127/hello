@@ -85,6 +85,49 @@
 .collage-layer img{width:100%;height:100%;object-fit:contain;object-position:center;display:block;filter:contrast(1.02) saturate(.9);transform:scale(1.015);transition:transform 1.2s ease,filter .6s ease}
 .collage-layer.is-visible{opacity:1;clip-path:inset(0 0 0 0)}
 .collage-layer.is-visible img{transform:scale(1);filter:none}
+  /* GLASS WAVE — refractive transition */
+.collage-layer{
+  overflow:hidden;
+}
+
+.collage-layer::after{
+  content:"";
+  position:absolute;
+  z-index:3;
+  inset:-20% -45%;
+  pointer-events:none;
+  opacity:0;
+  transform:translateX(-100%) skewX(-18deg);
+  background:
+    linear-gradient(
+      105deg,
+      transparent 35%,
+      rgba(255,255,255,.04) 42%,
+      rgba(255,255,255,.22) 48%,
+      rgba(220,235,245,.10) 52%,
+      rgba(255,255,255,.04) 57%,
+      transparent 65%
+    );
+  backdrop-filter:blur(3px) saturate(1.25);
+  -webkit-backdrop-filter:blur(3px) saturate(1.25);
+}
+
+.collage-layer.is-visible::after{
+  animation:glassWave 1.5s cubic-bezier(.22,.61,.36,1) forwards;
+}
+
+@keyframes glassWave{
+  0%{
+    opacity:0;
+    transform:translateX(-100%) skewX(-18deg);
+  }
+  18%{opacity:1}
+  75%{opacity:.8}
+  100%{
+    opacity:0;
+    transform:translateX(100%) skewX(-18deg);
+  }
+}
 .collage-layer:nth-child(2){transition-duration:1.15s}
 .collage-layer:nth-child(3){transition-duration:1.25s}
 .collage-copy{position:absolute;z-index:8;left:var(--g);bottom:10vh;display:flex;gap:.5em;align-items:baseline;max-width:90vw;font-family:var(--display);text-transform:uppercase;font-size:clamp(22px,3.5vw,50px);font-weight:900;letter-spacing:.03em;line-height:1.05;color:#fff;text-shadow:0 2px 22px rgba(0,0,0,.8);pointer-events:none}
