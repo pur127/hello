@@ -890,19 +890,20 @@
   typeBinary();
 
   // Each selected image overlays the previous one as the visitor scrolls.
-  // The three words enter in sync: Less → about → attention.
-  const collageLayers = $$('.collage-layer',collage);
-  const collageWords = $$('.collage-copy span',collage);
-  function updateAttentionCollage(){
-    const rect = collage.getBoundingClientRect();
-    const travel = Math.max(1, collage.offsetHeight - window.innerHeight);
-    const progress = clamp(-rect.top / travel);
-    const thresholds = [0.06, 0.39, 0.72];
-    collageLayers.forEach((layer,i) => {
-      layer.classList.toggle('is-visible', progress >= thresholds[i]);
-      collageWords[i].classList.toggle('is-visible', progress >= thresholds[i]);
-    });
-  }
+ function updateAttentionCollage(){
+  const rect = collage.getBoundingClientRect();
+  const travel = Math.max(1, collage.offsetHeight - window.innerHeight);
+  const progress = clamp(-rect.top / travel);
+
+  // Hold longer on each frame before revealing the next.
+  const thresholds = [0.06, 0.48, 0.82];
+
+  collageLayers.forEach((layer,i) => {
+    const visible = progress >= thresholds[i];
+    layer.classList.toggle('is-visible', visible);
+    collageWords[i].classList.toggle('is-visible', visible);
+  });
+}
   window.addEventListener('scroll', updateAttentionCollage, {passive:true});
   window.addEventListener('resize', updateAttentionCollage);
   updateAttentionCollage();
