@@ -741,6 +741,7 @@
     // No glass blur, sweeping backdrop filter, or per-frame effect toggling.
     if (phase !== lastLinPhase) {
       lastLinPhase = phase;
+        setInterference(phase === 'noise');
       if (phase === 'opinion') {
         setCopy('Too much opinion.','glitch','center');
       } else {
